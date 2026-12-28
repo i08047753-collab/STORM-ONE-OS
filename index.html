@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071411">
+  <meta name="description" content="STORM ONE - A new intelligent mobile experience">
+  <title>STORM ONE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: #071411;
+      color: #eafff5;
+      font-family: Arial, sans-serif;
+    }
+
+    .screen {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 22px;
+      background:
+        radial-gradient(ellipse at 50% 35%, #124c37 0%, transparent 55%),
+        linear-gradient(160deg, #071411, #020907);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      direction: ltr;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: #20d99a;
+    }
+
+    .status {
+      color: #8aa99a;
+      font-size: 12px;
+    }
+
+    .center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .g9 {
+      width: 170px;
+      height: 170px;
+      border: 1px solid #20d99a55;
+      border-radius: 45px;
+      background: #0b241c;
+      box-shadow: 0 0 65px #20d99a22,
+                  inset 0 0 35px #20d99a11;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .eyes {
+      display: flex;
+      gap: 27px;
+    }
+
+    .eye {
+      width: 27px;
+      height: 36px;
+      border-radius: 12px;
+      background: #20d99a;
+      box-shadow: 0 0 18px #20d99a99;
+    }
+
+    .mouth {
+      width: 34px;
+      height: 9px;
+      border-radius: 20px;
+      background: #20d99a;
+      box-shadow: 0 0 12px #20d99a88;
+    }
+
+    .greeting {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .description {
+      color: #91b5a4;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .action {
+      padding: 17px 10px;
+      border: 1px solid #20d99a33;
+      border-radius: 17px;
+      background: #10251d;
+      color: #dffff0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .action:active {
+      background: #174a35;
+    }
+
+    .footer {
+      text-align: center;
+      color: #527566;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 45px #20d99a18;
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 0 75px #20d99a35;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="screen">
+    <header class="topbar">
+      <div class="brand">STORM ONE</div>
+      <div class="status">SYSTEM ONLINE</div>
+    </header>
+
+    <section class="center">
+      <div class="g9">
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+        <div class="mouth"></div>
+      </div>
+
+      <div class="greeting">مرحباً بك</div>
+
+      <p class="description">
+        عالم جديد داخل هاتفك.<br>
+        الذكاء، العلم، والتفاعل في مكان واحد.
+      </p>
+    </section>
+
+    <section class="actions">
+      <div class="action">◉ G9</div>
+      <div class="action">⌕ STORM SEARCH</div>
+      <div class="action">⌖ SCIENCE</div>
+      <div class="action">▦ SYSTEM</div>
+    </section>
+
+    <footer class="footer">
+      BEYOND THE ORDINARY
+    </footer>
+  </main>
+</body>
+</html>
