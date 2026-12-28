@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071411">
-  <meta name="description" content="STORM ONE - A new intelligent mobile experience">
+  <meta name="description" content="STORM ONE - Intelligent Scientific Experience">
+  <link rel="manifest" href="./manifest.json">
   <title>STORM ONE</title>
 
   <style>
@@ -25,7 +26,6 @@
 
     .screen {
       min-height: 100vh;
-      position: relative;
       display: flex;
       flex-direction: column;
       padding: 28px 22px;
@@ -50,7 +50,7 @@
 
     .status {
       color: #8aa99a;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .center {
@@ -68,8 +68,7 @@
       border: 1px solid #20d99a55;
       border-radius: 45px;
       background: #0b241c;
-      box-shadow: 0 0 65px #20d99a22,
-                  inset 0 0 35px #20d99a11;
+      box-shadow: 0 0 65px #20d99a22;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -96,7 +95,6 @@
       height: 9px;
       border-radius: 20px;
       background: #20d99a;
-      box-shadow: 0 0 12px #20d99a88;
     }
 
     .greeting {
@@ -128,10 +126,6 @@
       font-size: 14px;
     }
 
-    .action:active {
-      background: #174a35;
-    }
-
     .footer {
       text-align: center;
       color: #527566;
@@ -140,14 +134,8 @@
     }
 
     @keyframes breathe {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 45px #20d99a18;
-      }
-      50% {
-        transform: scale(1.035);
-        box-shadow: 0 0 75px #20d99a35;
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
     }
   </style>
 </head>
@@ -156,7 +144,7 @@
   <main class="screen">
     <header class="topbar">
       <div class="brand">STORM ONE</div>
-      <div class="status">SYSTEM ONLINE</div>
+      <div class="status" id="systemStatus">INITIALIZING...</div>
     </header>
 
     <section class="center">
@@ -187,5 +175,32 @@
       BEYOND THE ORDINARY
     </footer>
   </main>
+
+  <script>
+    const statusElement = document.getElementById("systemStatus");
+
+    function updateStatus() {
+      statusElement.textContent = navigator.onLine
+        ? "SYSTEM ONLINE"
+        : "OFFLINE MODE";
+    }
+
+    window.addEventListener("online", updateStatus);
+    window.addEventListener("offline", updateStatus);
+
+    updateStatus();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          await navigator.serviceWorker.register("./sw.js");
+          console.log("STORM ONE: Offline system activated.");
+        } catch (error) {
+          console.error("Service Worker error:", error);
+          statusElement.textContent = "SYSTEM LIMITED";
+        }
+      });
+    }
+  </script>
 </body>
 </html>
