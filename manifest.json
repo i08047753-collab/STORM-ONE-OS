@@ -1,0 +1,19 @@
+
+{
+  "name": "STORM ONE",
+  "short_name": "STORM",
+  "description": "The intelligent scientific mobile experience by STORM",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071411",
+  "theme_color": "#071411",
+  "categories": [
+    "education",
+    "science",
+    "utilities"
+  ]
+}
